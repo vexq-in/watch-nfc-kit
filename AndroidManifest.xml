@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="in.vexq.nfckit">
+    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-feature android:name="android.hardware.nfc.hce" android:required="false" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <queries>
+        <package android:name="com.google.android.wearable.app" />
+        <intent><action android:name="androidx.wear.tiles.action.BIND_UPDATE_REQUESTER" /></intent>
+        <intent><action android:name="androidx.glance.wear.action.BIND_UPDATE_REQUESTER" /></intent>
+    </queries>
+    <application android:name=".App" android:label="@string/app_name" android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:theme="@style/AppTheme">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <activity android:name=".HomeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- A second icon, "My card": one tap shares the chosen tag. It can also go on the watch's double press. -->
+        <activity android:name=".MyCardActivity" android:exported="true" android:label="@string/my_card" android:icon="@mipmap/ic_mycard"
+            android:taskAffinity="in.vexq.nfckit.mycard" android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Where tiles, widgets and shortcuts lead. -->
+        <activity android:name=".Go" android:exported="true" android:taskAffinity="in.vexq.nfckit.go" android:documentLaunchMode="always"
+            android:autoRemoveFromRecents="true" android:theme="@android:style/Theme.NoDisplay" />
+        <activity android:name=".ToolsActivity" android:exported="false" />
+        <activity android:name=".MakeActivity" android:exported="false" />
+        <activity android:name=".HistoryActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".FinderActivity" android:exported="false" />
+        <activity android:name=".QrActivity" android:exported="false" />
+        <activity android:name=".TagActivity" android:exported="false" />
+        <activity android:name=".SpotActivity" android:exported="false" />
+        <activity android:name=".ListActivity" android:exported="false" />
+        <activity android:name=".ItemActivity" android:exported="false" />
+        <activity android:name=".EditActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SimulateActivity" android:exported="false" />
+        <service android:name=".TagService" android:exported="true" android:permission="android.permission.BIND_NFC_SERVICE">
+            <intent-filter><action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE" /></intent-filter>
+            <meta-data android:name="android.nfc.cardemulation.host_apdu_service" android:resource="@xml/tag_service" />
+        </service>
+        <!-- Tiles: the full screen, and Samsung's 2x2 and 2x1 sizes. -->
+        <service android:name=".MainTile" android:exported="true" android:label="@string/name_full" android:description="@string/tile_full" android:icon="@mipmap/ic_launcher" android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter><action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" /></intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/preview_full" />
+        </service>
+        <service android:name=".SquareTile" android:exported="true" android:label="@string/app_name" android:description="@string/tile_large" android:icon="@mipmap/ic_launcher" android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter><action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" /></intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/preview_large" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.LAYOUT_TYPE" android:value="2x2" />
+        </service>
+        <service android:name=".HalfTile" android:exported="true" android:label="@string/app_name" android:description="@string/tile_small" android:icon="@mipmap/ic_launcher" android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter><action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" /></intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/preview_small" />
+            <meta-data android:name="com.samsung.android.wearable.tiles.LAYOUT_TYPE" android:value="2x1" />
+        </service>
+        <!-- Shortcuts for the watch face. -->
+        <service android:name=".ReadShortcut" android:exported="true" android:label="@string/read_tag" android:icon="@drawable/ic_scan" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" /></intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SMALL_IMAGE,ICON,SHORT_TEXT,LONG_TEXT" />
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0" />
+        </service>
+        <service android:name=".CardShortcut" android:exported="true" android:label="@string/my_card" android:icon="@drawable/ic_star" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" /></intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SMALL_IMAGE,ICON,SHORT_TEXT,LONG_TEXT" />
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0" />
+        </service>
+        <!-- A Wear widget, in both of its sizes. -->
+        <service android:name=".Widget" android:exported="true" android:label="@string/widget" android:icon="@mipmap/ic_launcher" android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter><action android:name="androidx.glance.wear.action.BIND_WIDGET_PROVIDER" /></intent-filter>
+            <meta-data android:name="androidx.glance.wear.widget.provider" android:resource="@xml/widget" />
+        </service>
+    </application>
+</manifest>

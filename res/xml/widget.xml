@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wearwidget-provider label="@string/widget" description="@string/widget_about" icon="@mipmap/ic_launcher" preferredType="SMALL">
+    <container type="SMALL" previewImage="@drawable/preview_tag" />
+    <container type="LARGE" previewImage="@drawable/preview_tags" />
+</wearwidget-provider>

@@ -1,0 +1,1 @@
+W=$1; adb -s $W shell "am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation remove-tile --ecn component in.vexq.nfckit/.$2 >/dev/null; sleep 1; am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation add-tile --ecn component in.vexq.nfckit/.$2; sleep 1" | grep -o "data=.*"

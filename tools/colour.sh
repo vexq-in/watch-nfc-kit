@@ -1,0 +1,4 @@
+# colour.sh <watch> <name>: picks a colour in the app's own Settings.
+W=$1; adb -s $W shell 'input keyevent KEYCODE_WAKEUP; sleep .5; am start -W -n in.vexq.nfckit/.HomeActivity >/dev/null; sleep 1; dumpsys window | grep mCurrentFocus | grep -q in.vexq.nfckit/ || { input keyevent KEYCODE_BACK; sleep 1; am start -W -n in.vexq.nfckit/.HomeActivity >/dev/null; }; sleep 1; dumpsys window | grep mCurrentFocus | grep -q in.vexq.nfckit/ && { input swipe 240 400 240 60 250; sleep 1; input swipe 240 400 240 60 250; sleep 7.5; }'
+./ui.sh $W tap Settings || exit 1; sleep 1.5
+B=$(adb -s $W shell 'uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml; rm -f /sdcard/u.xml' | tr '>' '\n' | grep "content-desc=\"$2\"" | grep -oE 'bounds="[^"]+"' | grep -oE '[0-9]+' | tr '\n' ' '); set -- $B; [ -n "$4" ] || { echo no button; exit 1; }; ./ui.sh $W xy $((($1+$3)/2)) $((($2+$4)/2)); sleep 1.5

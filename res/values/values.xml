@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NFC Kit</string>
+    <string name="my_card">My card</string>
+    <string name="service_name">NFC Kit tag</string>
+    <string name="read_tag">Read tag</string>
+    <string name="tile_full">Read, write, simulate and My card</string>
+    <string name="tile_large">Read, write and My card</string>
+    <string name="tile_small">Read and My card</string>
+    <string name="name_full">NFC Kit full screen</string>
+    <string name="widget">Saved tags</string>
+    <string name="widget_about">Simulate a saved tag with one tap</string>
+    <color name="icon_bg">#000000</color>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowSwipeToDismiss">true</item>
+        <item name="android:colorAccent">#30D158</item>
+    </style>
+</resources>
