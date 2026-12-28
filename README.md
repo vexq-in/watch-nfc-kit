@@ -67,6 +67,10 @@ export ANDROID_HOME=/path/to/android-sdk
 - **Simulating.** [`Type4Tag`](src/in/vexq/nfckit/Type4Tag.java) answers phones as an NFC Forum Type 4 tag, only while the Simulate screen is open.
 - **Tiles and widget.** The messages the watch expects are written by hand in [`TileBase`](src/in/vexq/nfckit/TileBase.java) and [`Widget`](src/in/vexq/nfckit/Widget.java), without the AndroidX libraries.
 
+## Licence
+
+[MIT](LICENSE)
+
 ---
 
 An independent project, not affiliated with or endorsed by Samsung, Google or WhatsApp.
